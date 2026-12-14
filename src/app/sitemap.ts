@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/features", priority: 0.9 },
     { path: "/security", priority: 0.8 },
     { path: "/contact", priority: 0.7 },
+    { path: "/app", priority: 0.6 },
   ];
 
   return pages.map(({ path, priority }) => ({
