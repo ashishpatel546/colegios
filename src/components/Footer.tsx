@@ -135,10 +135,20 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col-reverse items-center gap-5 border-t border-white/10 pt-8 text-sm sm:flex-row sm:justify-between">
-          <p className="text-brand-100/55">
-            © {year} Colegios. A product of{" "}
-            <AppMeSoftOnDark className="text-sm" suffix="Private Limited" />.
-          </p>
+          <div className="flex flex-col items-center gap-2 sm:items-start">
+            <p className="text-brand-100/55">
+              © {year} Colegios. A product of{" "}
+              <AppMeSoftOnDark className="text-sm" suffix="Private Limited" />.
+            </p>
+            <p className="flex gap-4 text-brand-100/55">
+              <Link href="/privacy" className="link-underline transition-colors hover:text-white">
+                Privacy policy
+              </Link>
+              <Link href="/delete-account" className="link-underline transition-colors hover:text-white">
+                Delete your account
+              </Link>
+            </p>
+          </div>
           <a
             href={site.parentSite}
             target="_blank"
