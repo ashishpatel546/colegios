@@ -55,6 +55,7 @@ export const navLinks = [
   { name: "Features", href: "/features" },
   { name: "Offers", href: "/#offers" },
   { name: "Campus Safety", href: "/security" },
+  { name: "Get app", href: "/app" },
   { name: "Contact", href: "/contact" },
 ] as const;
 

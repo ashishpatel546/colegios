@@ -81,7 +81,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative isolate rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 ${
+                    className={`relative isolate rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap xl:px-4 transition-colors duration-200 ${
                       active ? "text-white" : "text-ink-600 hover:text-brand-700"
                     }`}
                   >
@@ -107,13 +107,13 @@ export default function Navbar() {
               href={site.parentSite}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-2 inline-flex items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold text-ink-500 transition-colors hover:text-brand-700"
+              className="ml-2 hidden items-center gap-1 rounded-full px-3 py-2 text-sm font-semibold whitespace-nowrap text-ink-500 xl:inline-flex transition-colors hover:text-brand-700"
             >
               AppMeSoft
               <ArrowUpRight size={14} strokeWidth={2.25} />
             </a>
 
-            <Link href="/contact" className="btn btn-primary ml-1 min-h-11 px-5 text-sm">
+            <Link href="/contact" className="btn btn-primary ml-1 min-h-11 px-5 text-sm whitespace-nowrap">
               Book a demo
             </Link>
           </nav>

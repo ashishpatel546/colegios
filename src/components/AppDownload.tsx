@@ -10,6 +10,8 @@ import { site } from "@/lib/site";
  * The app is not in a store: sms-school-app `scripts/release.sh` publishes
  * each build to this S3 bucket with a version file per channel. `?test`
  * shows the test build (it opens the test portals, *.test.colegios.in).
+ * `?school=<id>` comes from a school portal's link and shows the school ID
+ * the app asks for on first open.
  */
 const DOWNLOADS = "https://colegios-app-downloads.s3.ap-south-1.amazonaws.com/school-app/";
 
@@ -18,15 +20,19 @@ type Device = "android" | "iphone" | "other";
 
 export default function AppDownload() {
   const [test, setTest] = useState(false);
+  const [school, setSchool] = useState("");
   const [device, setDevice] = useState<Device>("other");
   // undefined while loading, null when nothing is published yet.
   const [release, setRelease] = useState<Release | null | undefined>(undefined);
 
   useEffect(() => {
-    const isTest = new URLSearchParams(window.location.search).has("test");
+    const params = new URLSearchParams(window.location.search);
+    const isTest = params.has("test");
+    const id = (params.get("school") ?? "").toLowerCase();
     const ua = navigator.userAgent;
     queueMicrotask(() => {
       setTest(isTest);
+      if (/^[a-z0-9-]{1,40}$/.test(id)) setSchool(id);
       setDevice(/android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) ? "iphone" : "other");
     });
     const url = `${DOWNLOADS}${isTest ? "app-test" : "app"}.json`;
@@ -36,7 +42,8 @@ export default function AppDownload() {
       .catch(() => setRelease(null));
   }, []);
 
-  const pageUrl = `${site.url}/app${test ? "?test" : ""}`;
+  const query = [school && `school=${school}`, test && "test"].filter(Boolean).join("&");
+  const pageUrl = `${site.url}/app${query ? `?${query}` : ""}`;
   const label = release
     ? `Download · ${release.versionName} · ${(release.size / 1_048_576).toFixed(1)} MB`
     : "";
@@ -89,6 +96,14 @@ export default function AppDownload() {
               <Download size={18} aria-hidden />
               {label}
             </a>
+            {school && (
+              <p className="text-center text-[0.9375rem] text-ink-500">
+                After installing, enter your school ID:{" "}
+                <span className="rounded-lg bg-brand-50 px-2.5 py-1 font-mono font-semibold text-brand-700">
+                  {school}
+                </span>
+              </p>
+            )}
           </div>
         )}
       </div>
