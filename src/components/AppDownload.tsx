@@ -8,8 +8,9 @@ import { site } from "@/lib/site";
 
 /**
  * The app is not in a store: sms-school-app `scripts/release.sh` publishes
- * each build to this S3 bucket with a version file per channel. `?test`
- * shows the test build (it opens the test portals, *.test.colegios.in).
+ * each build to this S3 bucket with a version file per channel. The test
+ * build (it opens the test portals, *.test.colegios.in) is on /app/test, and
+ * on /app?test for links already shared.
  * `?school=<id>` comes from a school portal's link and shows the school ID
  * the app asks for on first open.
  */
@@ -18,8 +19,8 @@ const DOWNLOADS = "https://colegios-app-downloads.s3.ap-south-1.amazonaws.com/sc
 type Release = { versionName: string; apk: string; size: number };
 type Device = "android" | "iphone" | "other";
 
-export default function AppDownload() {
-  const [test, setTest] = useState(false);
+export default function AppDownload({ testBuild = false }: { testBuild?: boolean }) {
+  const [test, setTest] = useState(testBuild);
   const [school, setSchool] = useState("");
   const [device, setDevice] = useState<Device>("other");
   // undefined while loading, null when nothing is published yet.
@@ -27,7 +28,7 @@ export default function AppDownload() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const isTest = params.has("test");
+    const isTest = testBuild || params.has("test");
     const id = (params.get("school") ?? "").toLowerCase();
     const ua = navigator.userAgent;
     queueMicrotask(() => {
@@ -40,10 +41,9 @@ export default function AppDownload() {
       .then((r) => (r.ok ? r.json() : null))
       .then((j: Release | null) => setRelease(j ? { ...j, apk: new URL(j.apk, url).toString() } : null))
       .catch(() => setRelease(null));
-  }, []);
+  }, [testBuild]);
 
-  const query = [school && `school=${school}`, test && "test"].filter(Boolean).join("&");
-  const pageUrl = `${site.url}/app${query ? `?${query}` : ""}`;
+  const pageUrl = `${site.url}/app${test ? "/test" : ""}${school ? `?school=${school}` : ""}`;
   const label = release
     ? `Download · ${release.versionName} · ${(release.size / 1_048_576).toFixed(1)} MB`
     : "";
