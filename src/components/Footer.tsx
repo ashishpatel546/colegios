@@ -80,6 +80,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/app"
+                  className="link-underline text-brand-100/75 transition-colors hover:text-white"
+                >
+                  Android app
+                </Link>
+              </li>
             </ul>
           </nav>
 
