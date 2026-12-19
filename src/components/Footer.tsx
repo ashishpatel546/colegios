@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Gift, Mail, Phone } from "lucide-react";
-import { moduleGroups, navLinks, pricing, site } from "@/lib/site";
+import { ArrowRight, ArrowUpRight, Download, Gift, Mail, Phone } from "lucide-react";
+import { moduleGroups, navLinks, playTrademark, pricing, site } from "@/lib/site";
 import { AppMeSoftOnDark, ColegiosMark } from "./Brand";
+import GooglePlayBadge from "./GooglePlayBadge";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -62,6 +63,27 @@ export default function Footer() {
                   {email}
                 </a>
               ))}
+            </div>
+
+            <div className="mt-8">
+              <h2 className="font-mono text-[0.6875rem] tracking-[0.2em] text-white/45 uppercase">
+                Get the app
+              </h2>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <GooglePlayBadge placement="footer" height={56} className="-ml-1.5" />
+                <Link
+                  href="/app/test"
+                  className="group inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-3.5 py-2 text-sm font-semibold text-white/85 transition-colors hover:bg-white/12 hover:text-white"
+                >
+                  <Download size={15} className="text-brand-200" aria-hidden />
+                  Beta · Android APK
+                </Link>
+              </div>
+              <p className="mt-3 max-w-sm text-sm leading-relaxed text-brand-100/60">
+                <span className="font-semibold text-brand-100/80">iPhone:</span> works as a web app
+                (PWA). Open your school portal in Safari, tap Share, then Add to Home Screen. Not on
+                the App Store yet; coming soon.
+              </p>
             </div>
           </div>
 
@@ -148,6 +170,7 @@ export default function Footer() {
                 Delete your account
               </Link>
             </p>
+            <p className="text-xs text-brand-100/45">{playTrademark}</p>
           </div>
           <a
             href={site.parentSite}
