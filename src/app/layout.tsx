@@ -103,7 +103,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Colegios",
-    operatingSystem: "Web, Android, iOS",
+    operatingSystem: "Web, Android",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "School Management System",
     description,

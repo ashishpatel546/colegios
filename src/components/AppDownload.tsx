@@ -7,10 +7,9 @@ import { Download, Smartphone } from "lucide-react";
 import { site } from "@/lib/site";
 
 /**
- * The app is not in a store: sms-school-app `scripts/release.sh` publishes
- * each build to this S3 bucket with a version file per channel. The test
- * build (it opens the test portals, *.test.colegios.in) is on /app/test, and
- * on /app?test for links already shared.
+ * The sideloaded APK, for testers on /app/test: sms-school-app
+ * `scripts/release.sh` publishes each build to this S3 bucket with a version
+ * file per channel. Everyone else gets Colegios Demo from Google Play on /app.
  * `?school=<id>` comes from a school portal's link and shows the school ID
  * the app asks for on first open.
  */

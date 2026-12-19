@@ -57,6 +57,17 @@ export default function AppLanding({ testBuild = false }: { testBuild?: boolean 
                 : "Your school's portal on your Android phone. Fee payments open your UPI app directly and the payment reference is filled in for you, school notices arrive as notifications, and receipts save straight to the phone."}
             </p>
           </Reveal>
+          {testBuild && (
+            <Reveal index={2}>
+              <p className="mx-auto mt-6 max-w-xl rounded-2xl border border-brand-100 bg-white/80 px-5 py-3 text-[0.9375rem] text-ink-600">
+                The same app is on Google Play as Colegios Demo, with no security warnings to tap
+                through.{" "}
+                <Link href="/app" className="font-semibold text-brand-700 hover:underline">
+                  Get it from Google Play
+                </Link>
+              </p>
+            </Reveal>
+          )}
         </div>
       </section>
 
@@ -79,9 +90,9 @@ export default function AppLanding({ testBuild = false }: { testBuild?: boolean 
         <p className="shell mt-14 max-w-5xl text-center text-sm text-ink-500">
           {testBuild ? (
             <>
-              Looking for the app for your school?{" "}
+              Not testing builds?{" "}
               <Link href="/app" className="font-semibold text-brand-700 hover:underline">
-                colegios.in/app
+                Get Colegios Demo from Google Play
               </Link>
             </>
           ) : (

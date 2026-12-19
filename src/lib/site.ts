@@ -60,6 +60,37 @@ export const navLinks = [
 ] as const;
 
 /* ------------------------------------------------------------------
+   Colegios Demo on Google Play: the stage build of the app (it opens
+   <school>.test.colegios.in), public so schools can try Colegios on a
+   demo school. The main "Colegios" app (in.colegios.app) is not on
+   Play yet; when it is, add it here and to /app.
+   ------------------------------------------------------------------ */
+
+export const demoApp = {
+  name: "Colegios Demo",
+  packageId: "in.colegios.app.stage",
+  requires: "Android 8 and later",
+  icon: "/badges/colegios-demo-icon.png",
+} as const;
+
+/**
+ * The Play listing. `placement` becomes utm_campaign, so Play Console's
+ * store-listing acquisition report shows which part of the site sent people.
+ */
+export function playStoreUrl(placement: string): string {
+  const params = new URLSearchParams({
+    id: demoApp.packageId,
+    utm_source: "colegios.in",
+    utm_medium: "website",
+    utm_campaign: placement,
+  });
+  return `https://play.google.com/store/apps/details?${params}`;
+}
+
+/** Google's brand guidelines ask for this wherever the badge appears. */
+export const playTrademark = "Google Play and the Google Play logo are trademarks of Google LLC.";
+
+/* ------------------------------------------------------------------
    The four new capabilities. These lead everywhere they appear.
    ------------------------------------------------------------------ */
 
@@ -490,7 +521,7 @@ export const moduleGroups: ModuleGroup[] = [
       {
         name: "Parent and student app",
         description:
-          "Android and iOS. Fees, attendance, results, diary and notices in one place, per child.",
+          "Android app on Google Play; on iPhone, a web app (PWA) from Safari. Fees, attendance, results, diary and notices in one place, per child.",
         icon: Smartphone,
       },
       {
@@ -672,7 +703,7 @@ export const outcomes = [
     stat: "24×7",
     unit: "access",
     label: "For parents",
-    detail: "Android, iOS and the web. The same truth, whoever is looking at it.",
+    detail: "An Android app on Google Play, a web app (PWA) on iPhone, and the web on any computer. The same truth, whoever is looking at it.",
     icon: Smartphone,
   },
 ];
@@ -739,7 +770,7 @@ export const standardsChips = [
   "Unicode UTF-8",
   "ISO 8601",
   "ISO 4217",
-  "Android · iOS · Web",
+  "Android app · iPhone PWA · Web",
 ];
 
 export const faqs = [
