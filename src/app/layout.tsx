@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { site } from "@/lib/site";
+import SiteAnalytics from "@/components/SiteAnalytics";
+import { pricing, site } from "@/lib/site";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -32,9 +33,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const title = "Colegios — the school operating system by AppMeSoft";
+const title = "Colegios — School ERP and Parent App by AppMeSoft";
 const description =
-  "One system for admissions, fees, academics, inventory, visitors and campus safety. HMAC-secured QR ID cards, secure student pickup and a parent app that stays in step. Built for Indian schools by AppMeSoft Private Limited.";
+  "One system for admissions, fees, attendance, exams, transport and campus safety, with an app for parents. Built for Indian schools. Book a demo.";
 
 export const metadata: Metadata = {
   // Canonical and Open Graph URLs resolve against this, so it must be the public domain.
@@ -111,8 +112,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",
-      price: "0",
-      description: "Priced per school on enrolment and modules. Request a quote.",
+      price: String(pricing.fromValue),
+      description: `Starting price ${pricing.unit}. ${pricing.note}`,
     },
     featureList: [
       "Admissions and student information",
@@ -147,6 +148,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
+        <SiteAnalytics />
       </body>
     </html>
   );

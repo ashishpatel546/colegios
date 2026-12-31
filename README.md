@@ -20,9 +20,22 @@ npm run lint
 | `/` | The pitch: hero, the current offer (`/#offers`), transport and event management, the security capabilities, the school-day signature, module overview, audiences, FAQ |
 | `/features` | The full module catalogue, grouped and indexed with a sticky section nav |
 | `/product-guide` | **Private, for the marketing team.** The product guide with PDF, HTML and Markdown downloads, behind a login (see below) |
+| `/school-management-software` | Search page for "school management software in India": coverage, price example, vendor questions, FAQ |
 | `/security` | Campus safety in depth — QR ID cards, secure pickup, visitors, inventory |
 | `/contact` | Contact channels and a demo-request form that hands off to WhatsApp |
 | `not-found` | 404 |
+
+### Analytics
+
+`SiteAnalytics` loads Vercel Web Analytics, which uses no cookies. Turn it on in the Vercel
+project under **Analytics**. Two custom events are sent, and Vercel records them on the Pro plan
+and above:
+
+- `demo_request_submitted`: the contact form opened WhatsApp, with the chosen role and topic
+- `contact_clicked`: a phone, email, WhatsApp or Google Play link was clicked, with the channel
+
+Never add names, phone numbers or message text to an event. New pages should build their
+metadata with `pageMetadata` (`src/lib/seo.ts`) so shared links show the right title.
 
 ### The private product guide
 

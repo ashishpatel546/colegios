@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import QRCode from "react-qr-code";
+import { track } from "@vercel/analytics";
 import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { Check, Mail, MessageSquare, Phone, Send } from "lucide-react";
@@ -104,6 +105,8 @@ export default function ContactPanels() {
       "_blank",
       "noopener,noreferrer",
     );
+    // Counts the handoff to WhatsApp. Only the dropdown choices go with it, no personal details.
+    track("demo_request_submitted", { role: fields.role, interest: fields.interest });
     setSent(true);
   };
 

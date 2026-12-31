@@ -102,6 +102,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/school-management-software"
+                  className="link-underline text-brand-100/75 transition-colors hover:text-white"
+                >
+                  School management software
+                </Link>
+              </li>
             </ul>
           </nav>
 

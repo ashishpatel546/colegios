@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import {
   AlertTriangle,
   ArrowDownRight,
@@ -24,14 +23,15 @@ import SectionHeading from "@/components/SectionHeading";
 import SectionNav from "@/components/SectionNav";
 import SignedIdCard from "@/components/SignedIdCard";
 import Steps from "@/components/Steps";
+import { pageMetadata } from "@/lib/seo";
 import { newCapabilities } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Campus safety",
+export const metadata = pageMetadata({
+  title: "School Gate Security and Safe Pickup",
   description:
-    "HMAC-secured QR ID cards, secure student pickup, visitor management and inventory management. How Colegios controls who enters a school, who leaves with a child, and what the school owns.",
-  alternates: { canonical: "/security" },
-};
+    "QR ID cards that reject screenshots, verified student pickup, visitor passes and inventory: how Colegios controls who enters and leaves your school.",
+  path: "/security",
+});
 
 const sections = [
   { id: "qr-id-cards", label: "QR ID cards" },

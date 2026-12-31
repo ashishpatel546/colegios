@@ -54,10 +54,13 @@ export function AppMeSoftOnDark({
 export function ColegiosMark({
   size = 40,
   plate = false,
+  eager = false,
 }: {
   size?: number;
   /** Sit the mark on a white rounded tile, for dark backgrounds. */
   plate?: boolean;
+  /** Load at once, for the mark in the header. */
+  eager?: boolean;
 }) {
   const glyphSize = plate ? Math.round(size * 0.8) : size;
   const glyph = (
@@ -67,6 +70,7 @@ export function ColegiosMark({
       aria-hidden
       width={glyphSize}
       height={glyphSize}
+      loading={eager ? "eager" : "lazy"}
       className="shrink-0 object-contain"
       style={{ width: glyphSize, height: glyphSize }}
     />
@@ -94,7 +98,7 @@ export function Wordmark({
 }) {
   return (
     <Link href="/" className="group flex items-center gap-2.5" aria-label="Colegios, home">
-      <ColegiosMark size={size} plate={onDark} />
+      <ColegiosMark size={size} plate={onDark} eager />
       <span className="flex flex-col leading-none">
         <span
           className={`font-display text-[1.35rem] font-extrabold tracking-[-0.04em] transition-colors duration-300 sm:text-[1.55rem] ${

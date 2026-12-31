@@ -177,6 +177,8 @@ export const newCapabilities: Highlight[] = [
 
 export const pricing = {
   from: "₹5.26",
+  /** The same price as a number, for sums and structured data. */
+  fromValue: 5.26,
   unit: "per student per month",
   perDay: "less than 18 paise a day",
   // ₹5.26 ÷ 30 = ₹0.175, and ₹5.26 × 12 ÷ 365 = ₹0.173. Under 18 paise either way.
