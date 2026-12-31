@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
-
 import ContactPanels from "@/components/ContactPanels";
 import Reveal from "@/components/Reveal";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata = pageMetadata({
+  title: "Book a School Software Demo",
   description:
     "Talk to the team who build Colegios. Book a demo, ask about pricing for your enrolment, or reach us on WhatsApp, phone or email.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
     <LegalPage
       eyebrow="Privacy"
       title="Privacy policy"
-      updated="14 December 2026"
+      updated="31 December 2026"
       lede={
         <>
           What data Colegios keeps, why, who else handles it and what you can ask for. It covers
@@ -62,6 +62,14 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
+      <h2>This website</h2>
+      <p>
+        On www.colegios.in we count visits with Vercel Web Analytics: the page, the site you came
+        from, your country, and your type of device and browser. We also count taps on our phone,
+        email, WhatsApp and Google Play links, and demo requests with the role and topic chosen in
+        the form. It uses no cookies, and we do not send it your name, phone number or message.
+      </p>
+
       <h2>The Android app</h2>
       <p>The Colegios app shows your school&rsquo;s portal and adds a few things a browser cannot:</p>
       <ul>
@@ -102,6 +110,9 @@ export default function PrivacyPage() {
         <li>
           <strong>Amazon Web Services</strong> (Mumbai region, India): servers, database and file
           storage.
+        </li>
+        <li>
+          <strong>Vercel:</strong> hosting for this website, and its visit counts.
         </li>
         <li>
           <strong>Google Firebase Cloud Messaging:</strong> delivering notifications to the app.

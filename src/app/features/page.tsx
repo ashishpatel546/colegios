@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 
@@ -8,14 +7,15 @@ import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import SectionNav from "@/components/SectionNav";
+import { pageMetadata } from "@/lib/seo";
 import { latestAdditions, moduleCount, moduleGroups, pricing } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Features",
+export const metadata = pageMetadata({
+  title: "School Management System Features",
   description:
-    "Every Colegios feature: transport with live bus tracking, event management with QR passes, AI Assist and Voice AI, admissions, attendance, exams, the fee engine, payroll, library, inventory, visitor management, QR ID cards and secure student pickup.",
-  alternates: { canonical: "/features" },
-};
+    "Every Colegios module: admissions, attendance, exams, fees, payroll, library, live bus tracking, visitor management, QR ID cards and AI for teachers.",
+  path: "/features",
+});
 
 export default function FeaturesPage() {
   return (

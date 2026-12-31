@@ -33,8 +33,8 @@ export default function Footer() {
             </div>
 
             <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed text-brand-100/70">
-              One system for admissions, fees, academics, transport, events and campus safety,
-              built for Indian schools by{" "}
+              Full digitisation for Indian schools: admissions, fees, academics, transport, events
+              and campus safety on one system, by{" "}
               <AppMeSoftOnDark className="text-[0.95rem]" suffix={null} />.
             </p>
 
@@ -102,6 +102,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/school-management-software"
+                  className="link-underline text-brand-100/75 transition-colors hover:text-white"
+                >
+                  School management software
+                </Link>
+              </li>
             </ul>
           </nav>
 

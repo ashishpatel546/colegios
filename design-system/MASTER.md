@@ -1,6 +1,10 @@
 # Colegios — Design System (Master)
 
-Product: Colegios, a school operating system (ERP) by AppMeSoft Private Limited.
+Product: Colegios by AppMeSoft Private Limited. It fully digitises a school: office, classroom,
+gate, bus, store room and parents, on one system.
+Message: lead with "fully digitise your school". Keep "school management software" and "school
+ERP" in page titles and copy as well, because those are the words schools search for.
+Spelling: digitise, digitisation.
 Audience: principals, trustees, school administrators in Indian K-12 schools.
 Page job: make a school trust Colegios enough to request a demo.
 

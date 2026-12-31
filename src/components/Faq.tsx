@@ -1,18 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 import { Plus } from "lucide-react";
 import { faqs } from "@/lib/site";
 
-export default function Faq() {
+type Item = { q: string; a: string };
+
+/**
+ * Closed answers stay in the HTML, collapsed and inert, so search engines can
+ * read all of them and not only the one that starts open.
+ */
+export default function Faq({ items = faqs }: { items?: Item[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const reduced = useReducedMotionSafe();
 
   return (
     <div className="divide-y divide-line overflow-hidden rounded-[1.5rem] border border-line bg-white shadow-soft">
-      {faqs.map((item, index) => {
+      {items.map((item, index) => {
         const isOpen = open === index;
         return (
           <div key={item.q}>
@@ -39,23 +45,18 @@ export default function Faq() {
               </button>
             </h3>
 
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  key="panel"
-                  id={`faq-panel-${index}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: reduced ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-6 pb-6 text-[0.9375rem] leading-relaxed text-ink-500 sm:px-8 sm:pb-7 sm:text-base">
-                    {item.a}
-                  </p>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <motion.div
+              id={`faq-panel-${index}`}
+              inert={!isOpen}
+              initial={false}
+              animate={isOpen ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+              transition={{ duration: reduced ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <p className="px-6 pb-6 text-[0.9375rem] leading-relaxed text-ink-500 sm:px-8 sm:pb-7 sm:text-base">
+                {item.a}
+              </p>
+            </motion.div>
           </div>
         );
       })}

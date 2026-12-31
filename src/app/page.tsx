@@ -71,7 +71,7 @@ export default function Home() {
                 {/* No hard line break: the closing full stop must stay welded to
                     the highlighted phrase, or it orphans onto its own line. */}
                 <h1 className="display mt-7 max-w-[15ch]">
-                  Every part of the school day, on{" "}
+                  Fully digitise your school, on{" "}
                   {/* The wrapper carries padding below the text so the marker can
                       be anchored to a box edge rather than guessed from font
                       metrics — it lands on the baseline at every size. */}
@@ -87,9 +87,9 @@ export default function Home() {
 
               <Reveal index={2}>
                 <p className="lede mt-6 max-w-xl">
-                  Colegios runs admissions, fees, attendance, exams, transport, events and campus
-                  safety off a single record. Nothing is entered twice, and nobody is waiting on a
-                  file.
+                  A school is more than its office. Colegios covers the office, the classroom, the
+                  gate, the bus, the store room and the parent&apos;s phone on a single record. Nothing
+                  is entered twice, and nobody is waiting on a file.
                 </p>
               </Reveal>
 
