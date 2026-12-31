@@ -97,6 +97,10 @@ const questions = [
     a: "In practice, yes. Vendors in India use both names for the same kind of product. ERP usually suggests that finance, payroll and inventory are included along with academics. Compare the list of modules, not the label.",
   },
   {
+    q: "Can it make our school fully digital?",
+    a: "That is what Colegios is built for. Beyond office records it covers class attendance, gate entry, student pickup, visitors, the school bus, stock, payroll and updates to parents. Most schools should not switch everything on in one go: begin with the registers that cost you the most time, then add the rest.",
+  },
+  {
     q: "How much does school management software cost in India?",
     a: `Vendors charge per student, per year or as a one-time licence, so compare the full yearly cost with GST. Colegios starts at ${pricing.from} ${pricing.unit} on annual billing for schools with more than 2,000 students, before GST. Smaller schools get a quote based on enrolment and modules.`,
   },
@@ -139,7 +143,7 @@ export default function SchoolManagementSoftwarePage() {
             School management software <span className="text-brand-600">in India</span>
           </>
         }
-        lede="School management software keeps admissions, attendance, fees, exams and parent updates in one system. This page covers what it should do, what it costs, and what to ask before you sign. We make one, Colegios, so we answer the same questions ourselves."
+        lede="School management software keeps admissions, attendance, fees, exams and parent updates in one system. This page covers what it should do, what it costs, and what to ask before you sign. We make one, Colegios, to digitise the whole school and not only the office, so we answer the same questions ourselves."
         aside={
           <div className="card overflow-hidden p-6">
             <p className="eyebrow">Colegios plans from</p>

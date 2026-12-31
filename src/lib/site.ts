@@ -40,7 +40,7 @@ import {
 
 export const site = {
   name: "Colegios",
-  tagline: "The operating system for modern schools",
+  tagline: "Fully digitise your school, on one system",
   company: "AppMeSoft Private Limited",
   phones: ["+91-7838160389"],
   whatsapp: "917838160389",
@@ -776,6 +776,14 @@ export const standardsChips = [
 ];
 
 export const faqs = [
+  {
+    q: "What does it mean to fully digitise a school?",
+    a: "Every register, receipt book and spreadsheet moves to one shared digital record. That covers the office, and also attendance in class, entry at the gate, the school bus, the store room, staff salaries and updates to parents. You do not have to do it all at once: start with the modules you need and add the rest when you are ready.",
+  },
+  {
+    q: "How is Colegios different from a school ERP?",
+    a: "Colegios does the work of a school ERP: admissions, fees, exams, payroll and accounts. It also covers the parts of the day that often stay on paper, such as gate entry, student pickup, visitors, bus boarding and event passes. All of it uses the same student and staff record.",
+  },
   {
     q: "How long does it take to move our school onto Colegios?",
     a: "Most schools go live in two to four weeks. We import your existing student, staff and fee data, configure your fee heads and grading scheme to match what you already use, and train your staff on the modules they will actually touch. You are not asked to change how your school works.",

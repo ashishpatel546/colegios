@@ -33,9 +33,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const title = "Colegios — School ERP and Parent App by AppMeSoft";
+const title = "Colegios — Fully Digitise Your School | School ERP";
 const description =
-  "One system for admissions, fees, attendance, exams, transport and campus safety, with an app for parents. Built for Indian schools. Book a demo.";
+  "Take your whole school digital: admissions, fees, attendance, exams, transport and gate safety on one system. Built for Indian schools. Book a demo.";
 
 export const metadata: Metadata = {
   // Canonical and Open Graph URLs resolve against this, so it must be the public domain.
@@ -50,6 +50,8 @@ export const metadata: Metadata = {
   applicationName: "Colegios",
   keywords: [
     "School Management System",
+    "School Digitalisation",
+    "Paperless School",
     "School ERP",
     "Education ERP India",
     "Student Information System",

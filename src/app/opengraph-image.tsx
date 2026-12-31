@@ -9,7 +9,7 @@ import { ImageResponse } from "next/og";
  * in assets/fonts (SIL Open Font License), so the build needs no network.
  */
 
-export const alt = "Colegios: every part of the school day, on one system";
+export const alt = "Colegios: fully digitise your school, on one system";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -65,10 +65,10 @@ export default async function OpengraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontFamily: "Bricolage", fontSize: 78, lineHeight: 1.02, letterSpacing: -2.5, maxWidth: 960 }}>
-            Every part of the school day, on one system.
+            Fully digitise your school, on one system.
           </div>
           <div style={{ marginTop: 26, fontSize: 30, color: "#3c4b67" }}>
-            Admissions, fees, attendance, exams and campus safety.
+            Office, classroom, gate, bus and the parent’s phone.
           </div>
         </div>
 

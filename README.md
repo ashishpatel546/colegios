@@ -1,6 +1,6 @@
 # Colegios
 
-The marketing site for **Colegios**, the school operating system by **AppMeSoft Private Limited**.
+The marketing site for **Colegios**, which fully digitises schools, by **AppMeSoft Private Limited**.
 
 Next.js 16 (App Router, Turbopack) · React 19 · Tailwind CSS v4 · framer-motion.
 
